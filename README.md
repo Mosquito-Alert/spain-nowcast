@@ -6,8 +6,9 @@ recorded, with maps by municipality and at 1 km, from 2018 on. The site,
 [labs.mosquitoalert.com/spain-nowcast](https://labs.mosquitoalert.com/spain-nowcast/), shows them as charts and maps,
 in English, Catalan and Spanish. This repository holds the site's code; every estimate it has published is in
 [Mosquito-Alert/spain-nowcast-data](https://github.com/Mosquito-Alert/spain-nowcast-data), with a description of each
-file. The site is a preview: it is still being built, and its pages and wording may change. The daily update and the
-days ahead, from the forecasts of the Agencia Estatal de Meteorología (AEMET), are still to come.
+file. The site is a preview: it is still being built, and its pages and wording may change. The estimates are updated
+every day; the days after the last day of AEMET's station record, and the six days ahead, are provisional, estimated
+from the municipal forecasts of the Agencia Estatal de Meteorología (AEMET).
 
 This is the second generation of Mosquito Alert's estimates for Spain. The first, made with another model, stays at
 [labs.mosquitoalert.com/MosquitoAlertES](https://labs.mosquitoalert.com/MosquitoAlertES/).

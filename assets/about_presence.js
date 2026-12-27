@@ -1,6 +1,7 @@
 /* The about page of a presence region (tier T2: Spain, John, 27 December 2026): what the estimates are and how they
    are made (the region's words), the files to download (the areas' days, the municipalities' days of the newest year
-   by province, the municipalities' years, the maps), and the dates of the data the newest estimates rest on. */
+   by province, the municipalities' years, the maps, and the provisional days when there are), and the dates of the
+   data the newest estimates rest on (with the day of the forecast behind the provisional days). */
 (function () {
   "use strict";
   const P = window.Portal, t = P.t;
@@ -20,6 +21,7 @@
         .map((y) => `<a href="${P.dataUrl(`data/series_areas_${y}.csv`)}">${y}</a>`).join(" · ");
       const files = [["data/areas.csv", "pa.file.areas"],
                      [`data/series_areas_${newest}.csv`, "pa.file.series_areas", older ? t("pa.file.other_years", { links: older }) : ""]]
+        .concat(latest.provisional ? [["data/provisional_areas.csv", "pa.file.provisional_areas"]] : [])
         .concat(muniYears.length && prov.length ? [[`data/series_municipalities_${muniYears[muniYears.length - 1]}_${prov[0]}.csv`, "pa.file.series_municipalities"]] : [])
         .concat(spatial ? [["data/municipalities.csv", "file.municipalities"], ["data/geo/municipalities.geojson", "file.geo_municipalities"],
                            [spatial[mapKey].geotiff, "file.map_100m_tif"], ["data/spatial.json", "file.spatial"]] : [])
@@ -28,7 +30,9 @@
         `<dt><a href="${P.dataUrl(href)}">${href.replace(/^data\//, "")}</a></dt><dd>${t(key, { year: newest })}` +
         (more ? `<br>${more}` : "") + "</dd>").join("");
       const rows = [[t("pa.input.reports"), P.fmtDay(latest.reports_to)], [t("pa.input.weather"), P.fmtDay(latest.last_day)],
-                    [t("pa.input.fitted"), P.fmtDay(latest.fitted)]];
+                    [t("pa.input.fitted"), P.fmtDay(latest.fitted)]]
+        .concat(latest.provisional && latest.provisional.forecast_issued ?
+                [[t("pa.input.forecast"), P.fmtDay(latest.provisional.forecast_issued)]] : []);
       document.getElementById("inputs").innerHTML =
         "<tbody>" + rows.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join("") + "</tbody>";
     })
