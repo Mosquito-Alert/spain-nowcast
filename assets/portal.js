@@ -223,7 +223,7 @@
   // opts.minZoom: how far out the reader may zoom (a province needs more than a city).
   P.baseMap = function (id, opts = {}) {
     const map = L.map(id, { scrollWheelZoom: false, zoomSnap: 0.25, zoomControl: false });
-    L.control.zoom({ zoomInTitle: t("map.zoom_in"), zoomOutTitle: t("map.zoom_out") }).addTo(map);
+    if (opts.zoom !== false) L.control.zoom({ zoomInTitle: t("map.zoom_in"), zoomOutTitle: t("map.zoom_out") }).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     if (R.basemap === "osm")
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

@@ -13,8 +13,8 @@ from the municipal forecasts of the Agencia Estatal de Meteorología (AEMET).
 This is the second generation of Mosquito Alert's estimates for Spain. The first, made with another model, stays at
 [labs.mosquitoalert.com/MosquitoAlertES](https://labs.mosquitoalert.com/MosquitoAlertES/).
 
-The estimates come from a model of the reports of Mosquito Alert's participants across Spain since 2018 (mainland
-Spain, the Balearic Islands, Ceuta and Melilla), built as the Mosquito Alert model of the article *Nowcasting,
+The estimates come from a model of the reports of Mosquito Alert's participants across Spain since 2018 (the
+mainland, the Balearic and Canary Islands, Ceuta and Melilla), built as the Mosquito Alert model of the article *Nowcasting,
 Hindcasting, and Forecasting Urban Vector Mosquitoes for Public Health Decision-Making* (Palmer et al., submitted) and
 of the [Catalonia mosquito nowcast](https://labs.mosquitoalert.com/catalonia-nowcast/), with the weather in it: the
 land cover of each place, its municipality, its province in each year, the week of the year, and the weather of

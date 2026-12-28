@@ -2,8 +2,9 @@
    municipality of the province on a map, over its built-up areas or all of it, with its 90% interval, where it stands
    among the others, and the municipalities from highest to lowest. Every value is shown as it is (John, 19 December
    2026); the robustness checks, below the table, say how many values rest on few reports or on one or two
-   participants, and how much the order changes when each participant counts once a week (the model's step 8). The
-   choices are kept in the address (#muni=170792&part=all). */
+   participants, and how much the order changes when each participant counts once a week (the model's step 8). An area
+   far from the rest (Spain's Canary Islands, John, 28 December 2026) is drawn again in an inset (regions.js P.insets).
+   The choices are kept in the address (#muni=170792&part=all). */
 (function () {
   "use strict";
   const P = window.Portal, t = P.t;
@@ -65,24 +66,35 @@
       return head + `<br>${t("w.index")}: ${P.fmtIndex(val(r))}<br>${t("w.interval")}: ` +
         t("w.range", { lo: P.fmtIndex(r[lo]), hi: P.fmtIndex(r[hi]) });
     };
-    const layer = L.geoJSON(geo, {
-      style,
-      onEachFeature: (f, l) => {
-        l.bindTooltip(() => tipHtml(f.properties.muni), { sticky: true });
-        l.on("click", () => choose(f.properties.muni, false));
-        l.on("mouseover", () => l.setStyle({ weight: 2.5, color: P.INK }));
-        l.on("mouseout", () => layer.resetStyle(l));
-      },
-    }).addTo(map);
-    // the chosen municipality's outline over the colours
-    let outline = null;
+    // the municipalities given, on a map: the main map holds them all; an inset (Spain's Canary Islands: regions.js
+    // P.insets) those in its area, without tooltips, which its edges would cut: a click there moves the main map to the
+    // municipality
+    const muniLayer = (features, onMap, inset) => {
+      const lay = L.geoJSON({ type: "FeatureCollection", features }, {
+        style,
+        onEachFeature: (f, l) => {
+          if (!inset) l.bindTooltip(() => tipHtml(f.properties.muni), { sticky: true });
+          l.on("click", () => choose(f.properties.muni, inset));
+          l.on("mouseover", () => l.setStyle({ weight: 2.5, color: P.INK }));
+          l.on("mouseout", () => lay.resetStyle(l));
+        },
+      }).addTo(onMap);
+      return lay;
+    };
+    const layer = muniLayer(geo.features, map, false);
+    const insets = P.insets(map, info).map((ins) => ({ ...ins, layer: muniLayer(geo.features.filter(ins.has), ins.map, true) }));
+    // the chosen municipality's outline over the colours, on the main map and on the inset that holds it
+    let outlines = [];
     const drawOutline = () => {
-      if (outline) map.removeLayer(outline);
+      outlines.forEach(([m, l]) => m.removeLayer(l));
+      outlines = [];
       const f = geo.features.find((g) => g.properties.muni === chosen);
-      outline = f ? L.geoJSON(f, { interactive: false, style: { fill: false, color: P.INK, weight: 2.5 } }).addTo(map) : null;
+      if (!f) return;
+      [map, ...insets.filter((i) => i.has(f)).map((i) => i.map)].forEach((m) =>
+        outlines.push([m, L.geoJSON(f, { interactive: false, style: { fill: false, color: P.INK, weight: 2.5 } }).addTo(m)]));
     };
     drawOutline();
-    map.fitBounds(layer.getBounds(), { padding: [4, 4] });
+    map.fitBounds(P.mainBounds(info, layer.getBounds()), { padding: [4, 4] });
     const legend = L.control({ position: "bottomright" });
     legend.onAdd = () => L.DomUtil.create("div", "map-legend");
     legend.addTo(map);
@@ -176,6 +188,7 @@
       rank = ranks();
       titles();
       layer.setStyle(style);
+      insets.forEach((i) => i.layer.setStyle(style));
       drawLegend();
       drawPlace();
       drawTable();

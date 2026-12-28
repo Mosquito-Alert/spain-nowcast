@@ -16,6 +16,9 @@
       // the municipalities' days are by province: the newest year's first province stands for the others
       const prov = areas.filter((a) => a.type === "province").map((a) => a.area).sort();
       const mapKey = spatial ? Object.keys(spatial).find((k) => /^map_\d+m$/.test(k)) : null;
+      // an inset's map (Spain's Canary Islands) is in a file of its own, below the map's
+      const insetFiles = mapKey ? (spatial[mapKey].insets || []).map((e) =>
+        t("file.map_inset." + e.id, { link: `<a href="${P.dataUrl(e.geotiff)}">${e.geotiff.replace(/^data\//, "")}</a>` })).join(" ") : "";
       // the areas' days: the newest year's file, the other years' as links below it
       const older = years.filter((y) => y !== newest)
         .map((y) => `<a href="${P.dataUrl(`data/series_areas_${y}.csv`)}">${y}</a>`).join(" · ");
@@ -24,7 +27,7 @@
         .concat(latest.provisional ? [["data/provisional_areas.csv", "pa.file.provisional_areas"]] : [])
         .concat(muniYears.length && prov.length ? [[`data/series_municipalities_${muniYears[muniYears.length - 1]}_${prov[0]}.csv`, "pa.file.series_municipalities"]] : [])
         .concat(spatial ? [["data/municipalities.csv", "file.municipalities"], ["data/geo/municipalities.geojson", "file.geo_municipalities"],
-                           [spatial[mapKey].geotiff, "file.map_100m_tif"], ["data/spatial.json", "file.spatial"]] : [])
+                           [spatial[mapKey].geotiff, "file.map_100m_tif", insetFiles], ["data/spatial.json", "file.spatial"]] : [])
         .concat([["data/latest.json", "pa.file.latest"]]);
       document.getElementById("files").innerHTML = files.map(([href, key, more]) =>
         `<dt><a href="${P.dataUrl(href)}">${href.replace(/^data\//, "")}</a></dt><dd>${t(key, { year: newest })}` +
