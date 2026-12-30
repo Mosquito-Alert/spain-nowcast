@@ -16,7 +16,7 @@ The estimates come from a model of the reports of Mosquito Alert's participants 
 mainland, the Balearic and Canary Islands, Ceuta and Melilla), built as the Mosquito Alert model of the article *Nowcasting,
 Hindcasting, and Forecasting Urban Vector Mosquitoes for Public Health Decision-Making* (Palmer et al., [preprint](https://doi.org/10.64898/2026.12.19.775505)) and
 of the [Girona mosquito nowcast](https://labs.mosquitoalert.com/girona-nowcast/), with the weather in it: the
-land cover of each place, its municipality, its province in each year, the week of the year, and the weather of
+land cover of each place, its municipality, its province in each year, the day of the year, and the weather of
 AEMET's stations. The site's pages say what it is.
 
 ## Licence
