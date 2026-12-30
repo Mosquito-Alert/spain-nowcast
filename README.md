@@ -15,7 +15,7 @@ This is the second generation of Mosquito Alert's estimates for Spain. The first
 
 The estimates come from a model of the reports of Mosquito Alert's participants across Spain since 2018 (the
 mainland, the Balearic and Canary Islands, Ceuta and Melilla), built as the Mosquito Alert model of the article *Nowcasting,
-Hindcasting, and Forecasting Urban Vector Mosquitoes for Public Health Decision-Making* (Palmer et al., submitted) and
+Hindcasting, and Forecasting Urban Vector Mosquitoes for Public Health Decision-Making* (Palmer et al., [preprint](https://doi.org/10.64898/2026.12.19.775505)) and
 of the [Catalonia mosquito nowcast](https://labs.mosquitoalert.com/catalonia-nowcast/), with the weather in it: the
 land cover of each place, its municipality, its province in each year, the week of the year, and the weather of
 AEMET's stations. The site's pages say what it is.
@@ -33,7 +33,7 @@ libraries in `assets/vendor/` keep their own licences (the files beside them): d
 Mosquito Alert. Spain mosquito nowcast (preview). [labs.mosquitoalert.com/spain-nowcast](https://labs.mosquitoalert.com/spain-nowcast/).
 The model follows the Mosquito Alert model of Palmer JRB, Eritja R, Sanpera-Calbet I, Montalvo T, Encarnação J,
 Michaelakis A, Molina I, Bartumeus F. Nowcasting, Hindcasting, and Forecasting Urban Vector Mosquitoes for Public
-Health Decision-Making. Submitted.
+Health Decision-Making. Preprint, bioRxiv: [doi:10.64898/2026.12.19.775505](https://doi.org/10.64898/2026.12.19.775505).
 
 ## Funding
 
