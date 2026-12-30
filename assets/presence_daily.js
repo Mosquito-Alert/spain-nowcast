@@ -19,10 +19,13 @@
       let year = +P.getState().year;
       if (!years.includes(year)) year = years[years.length - 1];
       P.yearMenu(years, year, {});
-      const inYear = (r) => r.date.getUTCFullYear() === year;
+      // the provisional days of the year; with the newest year, also those past its 31 December (in the last days of
+      // December and the first of January, the new year has no days of its own yet)
+      const newest = years[years.length - 1];
+      const provOf = (r) => r.date.getUTCFullYear() === year || (year === newest && r.date.getUTCFullYear() > year);
       return Promise.all([P.csv("data/areas.csv"), P.csv(`data/series_areas_${year}.csv`),
                           latest.provisional ? P.csv("data/provisional_areas.csv").catch(() => []) : Promise.resolve([])])
-        .then(([areas, rows, prov]) => init(latest, year, areas, rows, prov.filter(inYear)));
+        .then(([areas, rows, prov]) => init(latest, year, areas, rows, prov.filter(provOf)));
     })
     .catch(P.fail);
 
