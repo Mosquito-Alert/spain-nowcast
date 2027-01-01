@@ -6,9 +6,8 @@ recorded, with maps by municipality and at 1 km, from 2018 on. The site,
 [labs.mosquitoalert.com/spain-nowcast](https://labs.mosquitoalert.com/spain-nowcast/), shows them as charts and maps,
 in English, Catalan and Spanish. This repository holds the site's code; every estimate it has published is in
 [Mosquito-Alert/spain-nowcast-data](https://github.com/Mosquito-Alert/spain-nowcast-data), with a description of each
-file. The site is a preview: it is still being built, and its pages and wording may change. The estimates are updated
-every day; the days after the last day of AEMET's station record, and the six days ahead, are provisional, estimated
-from the municipal forecasts of the Agencia Estatal de Meteorología (AEMET).
+file. The estimates are updated every day; the days after the last day of AEMET's station record, and the six days
+ahead, are provisional, estimated from the municipal forecasts of the Agencia Estatal de Meteorología (AEMET).
 
 This is the second generation of Mosquito Alert's estimates for Spain. The first, made with another model, stays at
 [labs.mosquitoalert.com/MosquitoAlertES](https://labs.mosquitoalert.com/MosquitoAlertES/).
@@ -30,7 +29,7 @@ libraries in `assets/vendor/` keep their own licences (the files beside them): d
 
 ## How to cite
 
-Mosquito Alert. Spain mosquito nowcast (preview). [labs.mosquitoalert.com/spain-nowcast](https://labs.mosquitoalert.com/spain-nowcast/).
+Mosquito Alert. Spain mosquito nowcast. [labs.mosquitoalert.com/spain-nowcast](https://labs.mosquitoalert.com/spain-nowcast/).
 The model follows the Mosquito Alert model of Palmer JRB, Eritja R, Sanpera-Calbet I, Montalvo T, Encarnação J,
 Michaelakis A, Molina I, Bartumeus F. Nowcasting, Hindcasting, and Forecasting Urban Vector Mosquitoes for Public
 Health Decision-Making. Preprint, bioRxiv: [doi:10.64898/2026.12.19.775505](https://doi.org/10.64898/2026.12.19.775505).
